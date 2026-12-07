@@ -1,0 +1,14 @@
+<section class="page">
+  <h1>Todos</h1>
+  <form class="add" (submit)="add($event)">
+    <input type="text" [formControl]="draft" placeholder="Add a todo" />
+    <button type="submit">Add</button>
+  </form>
+  <label class="search">
+    Search
+    <input type="search" [formControl]="search" placeholder="Filter with switchMap" />
+  </label>
+  @if (todos$ | async; as todos) {
+    <app-todo-list [todos]="todos" (toggled)="toggle($event)" (removed)="remove($event)" />
+  }
+</section>

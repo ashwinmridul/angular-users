@@ -1,0 +1,24 @@
+.page {
+  max-width: 36rem;
+  margin: 2rem auto;
+}
+
+.add, .search {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.search {
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+
+input, button {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+}
+
+.add input {
+  flex: 1;
+}

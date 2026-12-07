@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1c1c1c;
+  background: #fafafa;
+}
+
+button {
+  cursor: pointer;
+}
