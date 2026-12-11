@@ -7,23 +7,7 @@ import { ToastService } from './core/services/toast.service';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, AsyncPipe],
-  template: `
-    <header>
-      <a routerLink="/users">Users</a>
-      @if (auth.session$ | async; as session) {
-        <span>{{ session.email }}</span>
-        <button type="button" (click)="logout()">Log out</button>
-      }
-    </header>
-    <main>
-      <router-outlet />
-    </main>
-    <div class="toasts">
-      @for (message of toast.toasts$ | async; track message) {
-        <p>{{ message }}</p>
-      }
-    </div>
-  `,
+  templateUrl: './app.component.html',
 })
 export class AppComponent {
   auth = inject(AuthService);

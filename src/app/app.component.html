@@ -1,0 +1,15 @@
+<header>
+  <a routerLink="/users">Users</a>
+  @if (auth.session$ | async; as session) {
+    <span>{{ session.email }}</span>
+    <button type="button" (click)="logout()">Log out</button>
+  }
+</header>
+<main>
+  <router-outlet />
+</main>
+<div class="toasts">
+  @for (message of toast.toasts$ | async; track message) {
+    <p>{{ message }}</p>
+  }
+</div>

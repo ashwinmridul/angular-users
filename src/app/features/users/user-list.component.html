@@ -1,0 +1,37 @@
+<section class="page">
+  <div class="row">
+    <h1>Users</h1>
+    <a routerLink="/users/add">Add user</a>
+  </div>
+  <label>
+    Search
+    <input type="search" [formControl]="search" placeholder="Name or email" />
+  </label>
+  @if (users$ | async; as users) {
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users; track trackById($index, user)) {
+          <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <a [routerLink]="['/users/edit', user.id]">Edit</a>
+              <button type="button" (click)="delete(user)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3">No users found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

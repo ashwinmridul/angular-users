@@ -7,23 +7,7 @@ import { AuthService } from '../../core/services/auth.service';
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule],
-  template: `
-    <section class="card">
-      <h1>Sign in</h1>
-      <p>Any email works. Password <code>fail</code> shows an error toast.</p>
-      <form [formGroup]="form" (ngSubmit)="submit()">
-        <label>
-          Email
-          <input type="email" formControlName="email" />
-        </label>
-        <label>
-          Password
-          <input type="password" formControlName="password" />
-        </label>
-        <button type="submit">Continue</button>
-      </form>
-    </section>
-  `,
+  templateUrl: './login.component.html',
 })
 export class LoginComponent implements OnDestroy {
   private destroy$ = new Subject<void>();

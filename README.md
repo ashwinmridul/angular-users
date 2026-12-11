@@ -49,10 +49,15 @@ src/app/
       user.service.ts
   features/
     login/login.component.ts
+    login/login.component.html
     users/user-list.component.ts
+    users/user-list.component.html
     user-add/user-add.component.ts
+    user-add/user-add.component.html
     user-edit/user-edit.component.ts
+    user-edit/user-edit.component.html
   app.component.ts
+  app.component.html
   app.config.ts
   app.routes.ts
 ```

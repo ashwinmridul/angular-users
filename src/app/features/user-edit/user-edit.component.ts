@@ -7,25 +7,7 @@ import { UserService } from '../../core/services/user.service';
 @Component({
   selector: 'app-user-edit',
   imports: [ReactiveFormsModule, RouterLink],
-  template: `
-    <section class="card">
-      <h1>Edit user</h1>
-      <form [formGroup]="form" (ngSubmit)="submit()">
-        <label>
-          Name
-          <input type="text" formControlName="name" />
-        </label>
-        <label>
-          Email
-          <input type="email" formControlName="email" />
-        </label>
-        <div class="row">
-          <button type="submit">Save</button>
-          <a routerLink="/users">Cancel</a>
-        </div>
-      </form>
-    </section>
-  `,
+  templateUrl: './user-edit.component.html',
 })
 export class UserEditComponent implements OnDestroy {
   private destroy$ = new Subject<void>();
