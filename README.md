@@ -1,26 +1,12 @@
-# Angular Todo
+# Users
 
-A small standalone Angular 19 todo app that puts common interview patterns in one place: route guards, a JWT interceptor, singleton `HttpClient` services, `BehaviorSubject`, search with `switchMap`, parent–child communication, toast errors, `takeUntil` / `OnDestroy`, the `async` pipe, and `trackBy`.
+A small Angular app for signing in and managing a list of users. It is written in a plain style: one service for auth, one for users, a route guard, and two HTTP interceptors.
 
-There is no separate backend. An HTTP interceptor handles `/api/*` in memory so `HttpClient` still runs the real request pipeline.
-
-## Prerequisites
-
-- Node.js 18 or newer (this app was scaffolded with Node 23)
-- npm 10 or newer
-
-Check both with:
-
-```bash
-node -v
-npm -v
-```
-
-The Angular CLI is a project dependency, so you do not need to install it globally.
+There is no separate backend. `mock-api.interceptor.ts` answers `/api/*` in the browser so `HttpClient` still runs.
 
 ## Setup
 
-From the project root:
+You need Node.js 18 or newer and npm 10 or newer.
 
 ```bash
 cd ~/Projects/angular-todo
@@ -28,59 +14,59 @@ npm install
 npm start
 ```
 
-`npm start` runs `ng serve`. When the compile finishes, open [http://localhost:4200](http://localhost:4200).
-
-The dev server rebuilds when you save a file. Stop it with `Ctrl+C`.
-
-### Other commands
+Open http://localhost:4200. Stop the server with `Ctrl+C`.
 
 | Command | What it does |
 |---|---|
 | `npm start` | Dev server at http://localhost:4200 |
 | `npm run build` | Production build in `dist/angular-todo` |
 | `npm test` | Unit tests with Karma |
-| `npx ng generate component name` | Scaffold a standalone component |
 
-## How to use the app
+## Using the app
 
-1. You land on `/todos`. The auth guard sends you to `/login` when there is no session.
-2. Sign in with any email and any password. The form is prefilled with `ada@example.com` / `secret`.
-3. Use password `fail` to get a 401. The error interceptor shows that message in a toast.
-4. After a successful login, add todos, check them off, remove them, and filter the list with the search box.
-5. Log out from the header. The session is cleared and `/todos` is protected again.
+1. `/users` sends you to `/login` when you are not signed in.
+2. Any email works. The form is filled with `ada@example.com` / `secret`.
+3. Password `fail` returns 401 and a toast.
+4. The users page is a table of name and email. Search checks both fields.
+5. Add and Edit open their own pages. Cancel goes back to the list. Delete asks on the list and removes the row there.
+6. Log out in the header. The session is stored in `sessionStorage`.
 
-The session (email plus demo JWT) is stored in `sessionStorage`, so a refresh keeps you signed in. The todo list itself lives in memory inside the mock interceptor and resets when the dev server reloads the page’s JavaScript.
+The user list lives in memory and resets when the browser reloads the JavaScript.
 
-## What the code is demonstrating
+## Folders
 
-| Pattern | Where |
-|---|---|
-| Routes and `canActivate` | `src/app/app.routes.ts`, `src/app/core/auth.guard.ts` |
-| Singleton services using `HttpClient` | `src/app/core/auth.service.ts`, `src/app/core/todo.service.ts` (`providedIn: 'root'`) |
-| `BehaviorSubject` | Auth session, toast queue, and the current search query |
-| JWT attached to API calls | `src/app/core/auth.interceptor.ts` sets `Authorization: Bearer …` |
-| Global HTTP errors as toasts | `src/app/core/error.interceptor.ts`, `src/app/toast/` |
-| In-memory API | `src/app/core/mock-api.interceptor.ts` |
-| Search with `switchMap` | `src/app/todos/todo-page.component.ts` |
-| Parent–child communication | `TodoPageComponent` passes the list down and listens for toggle and remove |
-| `async` pipe | Session email, toasts, and the todo list |
-| `takeUntil` and `OnDestroy` | Login submit and todo page subscriptions |
-| `trackBy` | `trackById` in `src/app/todos/todo-list.component.ts` |
+```text
+src/app/
+  core/
+    guards/auth.guard.ts
+    interceptors/
+      auth.interceptor.ts
+      toast.interceptor.ts
+      mock-api.interceptor.ts
+    services/
+      auth.service.ts
+      toast.service.ts
+      user.service.ts
+  features/
+    login/login.component.ts
+    users/user-list.component.ts
+    user-add/user-add.component.ts
+    user-edit/user-edit.component.ts
+  app.component.ts
+  app.config.ts
+  app.routes.ts
+```
 
-Interceptors are registered in this order in `src/app/app.config.ts`:
+`mock-api.interceptor.ts` is the stand-in API. It is the one extra file beyond a typical screen layout, so the app can run without a server.
 
-1. `errorInterceptor` — outermost, so it sees failures from the others
-2. `authInterceptor` — adds the bearer token
-3. `mockApiInterceptor` — answers `/api` and never leaves the browser
+## What is wired up
 
-## API the UI calls
-
-| Method | Path | Behavior |
-|---|---|---|
-| `POST` | `/api/auth/login` | Body `{ email, password }`. Empty fields return 400. Password `fail` returns 401. Otherwise returns `{ email, token }`. |
-| `GET` | `/api/todos?q=` | Requires the bearer token. `q` filters titles. |
-| `POST` | `/api/todos` | Body `{ title }`. Requires the bearer token. |
-| `PATCH` | `/api/todos/:id` | Updates `done` / `title`. Requires the bearer token. |
-| `DELETE` | `/api/todos/:id` | Removes one todo. Requires the bearer token. |
-
-The token is not signed. It is a `header.payload.demo` string so the interceptor has something real to attach. Todo calls without `Authorization: Bearer …` return 401, which surfaces as a toast.
+- `canActivate` on the user routes
+- Singleton services (`providedIn: 'root'`) that call `HttpClient`
+- `BehaviorSubject` for the session, the toasts, and the search text
+- Search uses `switchMap` into `GET /api/users?q=`
+- The auth interceptor adds `Authorization: Bearer …`
+- The toast interceptor shows HTTP errors
+- `takeUntil` with `ngOnDestroy` on login, save, and delete
+- `async` pipe for the session, the toasts, and the table
+- `trackById` on the table rows
